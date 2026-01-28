@@ -6,26 +6,25 @@
 </head>
 <body>
 
-<h2>Send Email</h2>
-<p>Click the button below to open your mail app.</p>
-
-<button onclick="sendMail()">📧 Send Email</button>
+<p>Opening your mail app…</p>
 
 <script>
-  function getParam(name) {
-    return new URLSearchParams(window.location.search).get(name) || "";
-  }
+  window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
 
-  function sendMail() {
-    const to = encodeURIComponent(getParam("to"));
-    const subject = encodeURIComponent(getParam("subject"));
-    const body = encodeURIComponent(getParam("body"));
+    const to = encodeURIComponent(params.get("to") || "");
+    const subject = encodeURIComponent(params.get("subject") || "");
+    const body = encodeURIComponent(params.get("body") || "");
 
-    const mailto =
+    // Remove query params from address bar
+    if (window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // Open mail app
+    window.location.href =
       `mailto:${to}?subject=${subject}&body=${body}`;
-
-    window.location.href = mailto;
-  }
+  };
 </script>
 
 </body>
